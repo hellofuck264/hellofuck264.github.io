@@ -455,6 +455,8 @@
       .site-questions-options button { min-height: 44px; }
     }
   </style>
+  <link rel="stylesheet" href="site-ai.css" />
+  <script type="module" src="site-ai.js"></script>
 </head>
 <body class="homepage">
 
@@ -825,5 +827,24 @@
     });
   })();
   </script>
+  <button class="site-ai-launcher" id="site-ai-open" type="button" aria-haspopup="dialog" aria-controls="site-ai" hidden>AI 问答</button>
+  <dialog class="site-ai-dialog" id="site-ai" data-chat-endpoint="https://zhouyao-site-chat.zhouyao-portfolio-ai.workers.dev/api/chat" aria-labelledby="site-ai-title">
+    <div class="site-ai-top">
+      <h2 id="site-ai-title">AI 问答</h2>
+      <button class="site-ai-close" type="button" aria-label="关闭问答">×</button>
+    </div>
+    <div class="site-ai-messages" role="log" aria-label="对话记录" aria-relevant="additions">
+      <p class="site-ai-message">你好！可以问我这里有哪些项目、如何查看摄影相册，或怎么联系站主。</p>
+    </div>
+    <p class="site-ai-status" role="status"></p>
+    <form class="site-ai-form">
+      <label for="site-ai-question">你的问题</label>
+      <div class="site-ai-compose">
+        <textarea id="site-ai-question" rows="2" maxlength="500" required autofocus placeholder="比如：表格工具能做什么？"></textarea>
+        <button type="submit">发送</button>
+      </div>
+      <p class="site-ai-privacy">问题和最近的对话会发给智谱 AI。请勿输入隐私信息。</p>
+    </form>
+  </dialog>
 </body>
 </html>

@@ -1,0 +1,51 @@
+.site-ai-launcher, .site-ai-dialog button {
+  border: 0;
+  border-radius: 12px;
+  background: #4e40a1;
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.site-ai-launcher[hidden] { display: none; }
+
+.site-ai-launcher {
+  position: fixed;
+  z-index: 150;
+  inset-inline-end: max(16px, env(safe-area-inset-right));
+  inset-block-end: max(16px, env(safe-area-inset-bottom));
+  padding: 10px 17px;
+  box-shadow: 0 6px 20px #2d23584a;
+}
+
+.site-ai-dialog {
+  position: fixed;
+  inset: auto max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) auto;
+  width: min(410px, calc(100% - 32px));
+  height: min(540px, calc(100% - 32px));
+  height: min(540px, calc(100dvh - 32px));
+  color: #25263a;
+  background: #fcf9f3;
+  border: 1px solid #dedbe7;
+  border-radius: 18px;
+  box-shadow: 0 18px 55px #25263a44;
+  padding: 16px;
+  overflow: auto;
+}
+
+.site-ai-dialog[open] { display: flex; flex-direction: column; gap: 10px; }
+.site-ai-dialog::backdrop { background: #25263a52; }
+.site-ai-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.site-ai-top h2 { margin: 0; font-size: 1.25rem; letter-spacing: normal; }
+.site-ai-dialog .site-ai-close { width: 42px; height: 42px; background: #eae4f6; color: #342777; font-size: 1.5rem; }
+.site-ai-messages { flex: 1; min-height: 70px; overflow: auto; display: flex; flex-direction: column; gap: 8px; }
+.site-ai-message { align-self: flex-start; max-width: 90%; padding: 8px 11px; border-radius: 11px; background: #ebe6f5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.site-ai-message-user { align-self: flex-end; background: #4e40a1; color: #fff; }
+.site-ai-status, .site-ai-privacy { font-size: .8rem; color: #54566b; }
+.site-ai-status:empty { display: none; }
+.site-ai-compose { display: flex; align-items: stretch; gap: 9px; margin: 4px 0 6px; }
+.site-ai-compose textarea { min-width: 0; width: 100%; resize: none; border: 1px solid #a598cc; border-radius: 10px; padding: 8px; font: inherit; color: inherit; background: #fff; }
+.site-ai-compose button { padding-inline: 14px; flex: 0 0 auto; }
+.site-ai-compose button:disabled { opacity: .6; cursor: wait; }
+.site-ai-dialog :focus-visible, .site-ai-launcher:focus-visible { outline: 2px solid #2b1e73; outline-offset: 2px; }
